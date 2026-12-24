@@ -90,8 +90,6 @@ figcaption b{display:block;color:var(--ink);font:500 22px/1.25 var(--serif)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px)}
 .three>div{border-top:2px solid currentColor;padding-top:22px}
 .three h3{margin-bottom:10px}.three p{margin:0}
-.prose{gap:28px clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,72px);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-.prose p{margin:0}
 
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,6vw,96px);align-items:start}
 .about figure img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:39% 50%}
@@ -107,7 +105,7 @@ figcaption b{display:block;color:var(--ink);font:500 22px/1.25 var(--serif)}
 .local figure{position:relative;min-height:100%}
 .local img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
 .local figcaption{position:absolute;left:0;bottom:0;background:#fffffff0;padding:7px 14px;font-size:13px;line-height:1.4}
-.local-copy{padding:clamp(56px,7vw,112px) clamp(20px,5vw,80px)}
+.local-copy{padding:clamp(56px,7vw,112px) clamp(20px,5vw,80px);padding-left:max(clamp(20px,5vw,64px),50vw - 620px);align-self:center}
 .local h2{margin-bottom:26px}
 
 .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
@@ -154,7 +152,7 @@ form .btn{width:100%}form .small{margin:14px 0 0;text-align:center}
   .head .btn{margin-left:auto;min-height:46px;padding:10px 20px}
   .head nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-block:1px solid var(--line);padding:10px clamp(20px,5vw,64px) 18px;box-shadow:0 18px 30px #0f2a3a22}
   .head nav.open{display:grid;gap:0}.head nav a{padding-block:13px;font-size:19px}
-  .process,.faq,.about,.guide,.prose,.contact .two,.local{grid-template-columns:minmax(0,1fr)}
+  .process,.faq,.about,.guide,.business,.contact .two,.local{grid-template-columns:minmax(0,1fr)}
   .stay{position:static}
   .local figure{aspect-ratio:16/10;min-height:0}
   .local figcaption{position:static;background:#fff}
@@ -179,13 +177,22 @@ form .btn{width:100%}form .small{margin:14px 0 0;text-align:center}
 @media(min-width:941px){.logo img{height:96px}.head .wrap{min-height:112px}html{scroll-padding-top:113px}.stay{top:152px}}
 @media(max-width:940px){.logo img{height:74px}.head .wrap{min-height:88px}html{scroll-padding-top:89px}}
 @media(max-width:430px){.topline span{font-size:11px;letter-spacing:.02em}}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:240px;z-index:-1;background:linear-gradient(#0b233100,#0b2331d9)}
-.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;border-top:1px solid #ffffff4d;padding-block:26px 30px}
-.hero-foot p{margin:0;font-size:14px;letter-spacing:.05em;line-height:1.6}.hero-foot .promise{font-size:clamp(22px,2vw,27px);letter-spacing:0}
-.hero-foot span{font-size:16px;letter-spacing:0;color:#dbe7ed}
 h2 em{font-weight:400}
 .num{display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--blue)}.deep .num{color:var(--coral)}
-.prose{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.prose+.actions{margin-bottom:clamp(40px,5vw,72px)}
-.call{grid-column:1/-1;margin:0}
+.call{grid-column:2;margin:-8px 0 0;padding-left:84px}
 .about figure{max-width:480px}
-@media(max-width:940px){.prose{grid-template-columns:minmax(0,1fr)}}
+.promise em{display:block}
+.two.services{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.services .deep .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.business{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px clamp(40px,7vw,110px)}
+.business h2{margin-bottom:30px}
+.details>div{border-top:1px solid #ffffff4d;padding-block:24px}.details>div p{margin:0}.details h3{margin-bottom:8px}
+.details .entities{margin-bottom:34px}
+.badges a{text-decoration:none}
+@media(max-width:940px){.two.services{grid-template-columns:minmax(0,1fr)}.call{grid-column:1;margin:0;padding-left:0}}
+@media(max-width:560px){.services .deep .ticks{grid-template-columns:minmax(0,1fr)}}
+li{text-wrap:pretty}.ticks li{text-wrap:balance}
+.btn{text-align:center}.kicker,.calm{text-wrap:balance}
+p a[href^="tel:"]:not(.btn){white-space:nowrap}
+@media(max-width:1100px){.two.services{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.business,.intro{grid-template-columns:minmax(0,1fr)}.details .entities{margin-bottom:28px}.local figcaption{padding:9px clamp(20px,5vw,64px)}}
