@@ -1,0 +1,40 @@
+# One-time job: copies the logo, photos and fonts into this repository.
+name: Add pictures and fonts
+on:
+  push:
+    paths: [.github/workflows/assets.yml]
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          mkdir -p images fonts
+          B=https://portnorfolktax.com/wp-content
+          P=$B/plugins/port-norfolk-tax-blocks/assets/images
+          get() { curl -fsSL --retry 3 -A Mozilla/5.0 -o "images/$1" "$2"; }
+          get logo.png $P/port-norfolk-logo.png
+          get sunset-water.jpg $P/sunset-water.jpg
+          get janeen.jpg $P/janeen-polito.jpg
+          get rainbow-swash.jpg $P/boston-rainbow-swash.jpg
+          get enrolled-agent.jpg $P/enrolled-agent.jpg
+          get naea-logo.png $P/naea-logo.png
+          get irs-e-file.gif $P/irs-e-file.gif
+          get icon.png $B/uploads/2026/01/V_PortNorfolk_Color-150x150.png
+          echo "2c397e7340c6914c21a93d4783113a45ffc4b6812d987b5589c0c0700f75a178  images/logo.png" | sha256sum -c
+          T=$(mktemp -d)
+          N=https://registry.npmjs.org/@fontsource-variable
+          curl -fsSL $N/newsreader/-/newsreader-5.3.1.tgz | tar xz -C $T
+          cp $T/package/files/newsreader-latin-opsz-normal.woff2 fonts/newsreader.woff2
+          cp $T/package/files/newsreader-latin-opsz-italic.woff2 fonts/newsreader-italic.woff2
+          curl -fsSL $N/instrument-sans/-/instrument-sans-5.3.1.tgz | tar xz -C $T
+          cp $T/package/files/instrument-sans-latin-wght-normal.woff2 fonts/instrument-sans.woff2
+          touch .nojekyll
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add images fonts .nojekyll
+          git commit -m "Add pictures and fonts"
+          git push
